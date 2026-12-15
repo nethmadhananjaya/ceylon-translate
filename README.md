@@ -1,250 +1,211 @@
-# A -> අ Ceylon Translate 🇱🇰
+#අ -> A Ceylon Translate
 
-A full-stack English–Sinhala translation application built with React, Node.js, Express.js, and MongoDB. Ceylon Translate provides text translation, image-to-text translation (OCR), PDF translation, text-to-speech, and translation history.
+A web-based English–Sinhala translation application built with React, Node.js, Express, and MongoDB. The backend integrates Google Cloud Translation and Google Cloud Text-to-Speech.
+
+> **Important:** This repository contains application source code. You must create your own MongoDB database, Google Cloud project/service-account credentials, and Gmail app password. Never commit secrets or credential files.
+
+## Contents
+
+- [Features](#features)
+- [Technology stack](#technology-stack)
+- [Requirements](#requirements)
+- [1-install-nodejs-and-npm](#1-install-nodejs-and-npm)
+- [2-install-and-start-mongodb](#2-install-and-start-mongodb)
+- [3-create-the-google-cloud-project-and-credentials](#3-create-the-google-cloud-project-and-credentials)
+- [4-configure-gmail-for-verification-emails](#4-configure-gmail-for-verification-emails)
+- [5-configure-the-backend-environment-file](#5-configure-the-backend-environment-file)
+- [6-install-project-dependencies](#6-install-project-dependencies)
+- [7-run-the-application](#7-run-the-application)
+- [8-create-and-check-the-mongodb-database](#8-create-and-check-the-mongodb-database)
+- [9-google-cloud-costs-and-budget-control](#9-google-cloud-costs-and-budget-control)
+- [10-troubleshooting](#10-troubleshooting)
+- [11-publish-to-github](#11-publish-to-github)
+- [Security notes](#security-notes)
 
 ## Features
 
-- **User Authentication:** User registration, login, password hashing, and JWT-based authentication.
-- **English–Sinhala Translation:** Translate text between English and Sinhala using Google Cloud Translation.
-- **Image-to-Text Translation (OCR):** Extract text from uploaded images and translate it.
-- **PDF Translation:** Extract and translate text from PDF documents.
-- **Text-to-Speech:** Convert text into speech using Google Cloud Text-to-Speech.
-- **Translation History:** Save and view previous translations.
-- **User Management:** Administrator functions for managing users.
-- **Password Reset:** Email verification-code workflow using Gmail.
+- User registration and login
+- Password hashing and JWT-based login
+- User profile and administration functions
+- English/Sinhala text translation
+- Image-to-text translation workflow (OCR followed by translation)
+- PDF translation workflow
+- Text-to-speech audio generation
+- Translation history
+- Email verification-code workflow for password reset
 
-## Watch the Demo Video
-The demo video is available in the `media` folder of this repository.
+Some features require working Google Cloud credentials, a configured Gmail account, and a running MongoDB database.
 
-## Technology Stack
+## Technology stack
 
-| Component | Technology |
+| Layer | Technology |
 |---|---|
-| Frontend | React.js 18 |
+| Frontend | React 18, React Router, Bootstrap |
 | Backend | Node.js, Express.js |
 | Database | MongoDB, Mongoose |
-| Translation | Google Cloud Translation API |
-| Text-to-Speech | Google Cloud Text-to-Speech |
+| Translation | Google Cloud Translation (Node.js client, v2 API) |
+| Text-to-speech | Google Cloud Text-to-Speech |
 | OCR | Tesseract.js |
-| PDF Processing | pdf-parse, PDF libraries |
-| Authentication | JWT, bcryptjs |
-| Email | Nodemailer, Gmail SMTP |
-| Styling | CSS, Bootstrap |
+| PDF processing | pdf-parse and PDF libraries |
+| Authentication | bcryptjs and JSON Web Tokens |
+| Email | Nodemailer with Gmail SMTP |
 
 ## Requirements
 
-Before running the application, install the following:
+For local development on Windows:
 
 - Windows 10 or Windows 11
-- Node.js 26 LTS and npm
-- MongoDB Community Server
-- MongoDB Compass
+- Node.js **22 LTS** (the project README specifies Node 22)
+- npm (installed with Node.js)
+- MongoDB Community Server, or a MongoDB Atlas database
 - Visual Studio Code (recommended)
-- A Google account for Google Cloud services
-- A Gmail account for password-reset emails
+- A Google account for Google Cloud
+- A Gmail account with a Google App Password for password-reset emails
 
-The application uses the following local addresses:
+The application is configured to use:
 
-| Service | Address |
+| Service | Local address / port |
 |---|---|
-| Frontend | http://localhost:3000 |
-| Backend | http://localhost:3017 |
-| MongoDB | mongodb://127.0.0.1:27017 |
+| React frontend | `http://localhost:3000` |
+| Express backend | `http://localhost:3017` |
+| Local MongoDB | `mongodb://127.0.0.1:27017` |
 
 ---
-
-# Installation and Setup Guide
 
 ## 1. Install Node.js and npm
 
-Node.js is required to run the backend, while npm is used to install the project dependencies.
+Node.js runs the backend and npm installs the project packages.
 
-### Step 1: Download Node.js
+1. Open the official Node.js website: <https://nodejs.org/en/download>.
+2. Download the **Windows x64 Installer (.msi)** for Node.js 22 LTS.
+3. Run the downloaded installer.
+4. Accept the licence and keep the default installation options.
+5. Ensure the option to add Node.js to `PATH` is enabled.
+6. Finish the installation.
+7. Close and reopen Command Prompt or VS Code terminals.
 
-1. Open the official Node.js website: https://nodejs.org/en/download
-2. Select **Node.js 26 LTS**.
-3. Select **Windows**.
-4. Download the **Windows Installer (.msi)** for your computer architecture (usually x64).
-
-### Step 2: Install Node.js
-
-1. Open the downloaded `.msi` installer.
-2. Click **Next**.
-3. Accept the licence agreement.
-4. Click **Next**.
-5. Keep the default installation location.
-6. On the Custom Setup page, keep the following options enabled:
-
-   - Node.js runtime
-   - Corepack Manager
-   - npm package manager
-   - Online documentation shortcuts
-   - Add to PATH
-
-7. Keep the default settings and click **Next**.
-8. If the installer displays the option to install additional tools for native modules, you can leave it unchecked for this project.
-9. Click **Install**.
-10. Wait until the installation finishes and click **Finish**.
-
-### Step 3: Verify the installation
-
-1. Open Command Prompt or PowerShell.
-2. Run:
+Verify the installation:
 
 ```powershell
 node --version
-```
-
-3. Check the npm installation:
-
-```powershell
 npm --version
 ```
 
-You should see the installed Node.js version and an npm version number.
+The Node version should show `v22.x.x`. npm should also print a version number.
 
-If Windows does not recognise `node` or `npm`, close and reopen the terminal.
+If Windows says that `node` or `npm` is not recognised, restart the terminal or computer. If it still fails, check that Node.js is installed and its installation folder is in the Windows `PATH`.
 
-Official website: https://nodejs.org/en/download
+Official documentation: <https://nodejs.org/en/download>
 
----
+## 2. Install and start MongoDB
 
-## 2. Install and Set Up MongoDB
+The application uses MongoDB through Mongoose. You can use a local MongoDB installation or MongoDB Atlas. Choose **one** option.
 
-MongoDB is the database used to store user accounts and translation history.
+### Option A — MongoDB Community Server (local database)
 
-### Part 1: Install MongoDB Community Server
+1. Open the official MongoDB Community download page: <https://www.mongodb.com/try/download/community>.
+2. Select:
+   - Version: a current stable Community Server version
+   - Platform: Windows
+   - Package: MSI
+3. Download and run the MSI installer.
+4. Select **Complete** installation.
+5. In Service Configuration, enable **Install MongoD as a Service**.
+6. Keep the default service name and default data/log paths unless you have a reason to change them.
+7. MongoDB Compass is optional, but recommended if you want a graphical way to inspect the database.
+8. Finish the installation.
 
-1. Open the official MongoDB Community Server download page:
-
-   https://www.mongodb.com/try/download/community
-
-2. Select the following options:
-
-   | Option | Selection |
-   |---|---|
-   | Version | Current stable version |
-   | Platform | Windows |
-   | Package | MSI |
-
-3. Click **Download**.
-4. Open the downloaded `.msi` installer.
-5. Click **Next**.
-6. Accept the licence agreement.
-7. Select **Complete** installation.
-8. On the Service Configuration page, use these settings:
-
-   - **Install MongoD as a Service:** Tick (✓)
-   - **Run service as Network Service user:** Tick (✓), keep the default.
-   - **Service Name:** Keep `MongoDB`.
-   - **Data Directory:** Keep the default.
-   - **Log Directory:** Keep the default.
-
-9. On the MongoDB Compass installation option, keep **Install MongoDB Compass** ticked (✓), if displayed.
-10. Click **Next** and then **Install**.
-11. Wait until the installation finishes.
-12. Click **Finish**.
-
-**Important:** Installing MongoDB as a Windows service allows it to start automatically with Windows. You do not need to start the database manually every time.
-
-### Part 2: Open MongoDB Compass and Connect
-
-MongoDB Compass provides a graphical interface to view and manage your database.
-
-1. Open **MongoDB Compass** from the Windows Start menu.
-2. On the connection screen, find the connection string field.
-3. Enter the following address:
-
-```text
-mongodb://127.0.0.1:27017
-```
-
-4. Click **Connect**.
-5. If the connection is successful, MongoDB Compass will display the available databases.
-
-### Part 3: Check Whether MongoDB Is Running
-
-1. Open PowerShell.
-2. Execute:
+MongoDB normally runs as a Windows service. Open PowerShell and check/start it:
 
 ```powershell
 Get-Service MongoDB
 ```
 
-3. Check the status.
-
-   - `Running` means MongoDB is working.
-   - `Stopped` means MongoDB is not currently running.
-
-4. If it is stopped, execute:
+If the service is stopped, start it:
 
 ```powershell
 net start MongoDB
 ```
 
-5. Open MongoDB Compass again and connect.
+If it is already running, Windows may report that the service has already started.
 
-### Part 4: Connect the Project to MongoDB
+Install MongoDB Shell (`mongosh`) separately if it was not included:
 
-Now configure the Ceylon Translate backend to use your local MongoDB installation.
+<https://www.mongodb.com/docs/mongodb-shell/install/>
 
-1. Open **Visual Studio Code**.
-2. Select **File → Open Folder**.
-3. Open your `ceylon-translate` project folder.
-4. Expand the `backend` folder.
-5. Find the `.env.example` file.
-6. Copy `.env.example` and paste it into the same folder.
-7. Rename the copied file to:
+Test the connection:
+
+```powershell
+mongosh "mongodb://127.0.0.1:27017"
+```
+
+At the MongoDB shell prompt, run:
+
+```javascript
+show dbs
+```
+
+To leave the shell:
+
+```javascript
+exit
+```
+
+### Option B — MongoDB Atlas (cloud database)
+
+Use Atlas if you do not want to install MongoDB Server on your computer.
+
+1. Open <https://www.mongodb.com/cloud/atlas> and create an account.
+2. Create a new project.
+3. Create a database deployment. Choose the free/shared option if it is available for your region and current account.
+4. Create a **database user** with a username and a strong password. This is separate from your MongoDB website login.
+5. In **Network Access**, add your current public IP address. Avoid allowing access from `0.0.0.0/0` for a production database.
+6. Open the deployment and select **Connect**.
+7. Choose **Drivers** and select Node.js.
+8. Copy the connection string. It will look similar to:
 
 ```text
-.env
+mongodb+srv://<db_username>:<db_password>@<cluster-address>/ceylontranslate?retryWrites=true&w=majority
 ```
 
-8. Open `backend/.env` in VS Code.
-9. Find the line starting with `MONGO_URL`.
-10. Replace the complete line with:
+9. Replace `<db_username>`, `<db_password>`, and `<cluster-address>` with your own values.
+10. URL-encode special characters in the database password (for example, `@` becomes `%40`).
+11. Put this connection string in `MONGO_URL` in `backend/.env` (explained below).
 
-```dotenv
-MONGO_URL=mongodb://127.0.0.1:27017/ceylontranslate
-```
+Atlas setup guide: <https://www.mongodb.com/docs/atlas/getting-started/>
 
-11. Save the file using **Ctrl + S**.
+**Do not use both database connection strings at the same time.** The `MONGO_URL` value determines which database the backend connects to.
 
-**Important:** Make sure the filename is `.env`, not `.env.txt`.
+## 3. Create the Google Cloud project and credentials
 
-The `ceylontranslate` part is the database name. MongoDB will create the database automatically when the application first saves data.
+Google Cloud is used by this project for:
+- Cloud Translation API — translating text.
+- Cloud Text-to-Speech API — converting text into MP3 speech.
 
----
+The code reads one service-account JSON object from the `CREDENTIALS` environment variable. You do not need to paste a Google API key into the React frontend. Use a service account for the backend.
 
-## 3. Create the Google Cloud Project and Credentials
+### 3.1 Create a Google Cloud project
 
-Google Cloud services are used for text translation and text-to-speech.
-
-The application requires:
-
-- Google Cloud Translation API
-- Google Cloud Text-to-Speech API
-
-### Part 1: Create a Google Cloud Project
-
-1. Open https://console.cloud.google.com/
-2. Sign in using your Google account.
-3. Click the project selector at the top.
+1. Open <https://console.cloud.google.com/>.
+2. Sign in with your Google account.
+3. Open the project selector at the top of the page.
 4. Select **New Project**.
-5. Enter a project name, such as `Ceylon-Translate`.
-6. Click **Create**.
-7. Select the newly created project.
+5. Enter a project name, for example `Ceylon-Translate`.
+6. Select **Create**.
+7. Select the new project.
 
-### Part 2: Enable Billing
+### 3.2 Enable billing
 
 1. Open **Billing** in Google Cloud Console.
-2. Link a billing account to your project.
-3. Add a payment method if required.
-4. Confirm that the correct project is linked.
+2. Link a billing account to the project.
+3. Add a payment method if Google requires one.
+4. Confirm that the project is linked to the correct billing account.
 
-Google Cloud services may require an active billing account. Always monitor your usage and costs.
+Google Cloud may require a billing account even when your usage is within a free allowance. A free allowance is not the same as a guarantee that no charge can occur.
 
-### Part 3: Enable Required APIs
+### 3.3 Enable the required APIs
+
+In Google Cloud Console:
 
 1. Open **APIs & Services → Library**.
 2. Search for **Cloud Translation API**.
@@ -253,324 +214,414 @@ Google Cloud services may require an active billing account. Always monitor your
 5. Search for **Cloud Text-to-Speech API**.
 6. Open it and click **Enable**.
 
-### Part 4: Create a Service Account
+Direct documentation:
+- Translation setup: <https://cloud.google.com/translate/docs/setup>
+- Text-to-Speech: <https://cloud.google.com/text-to-speech/docs>
+
+### 3.4 Create a service account
 
 1. Open **IAM & Admin → Service Accounts**.
-2. Click **Create Service Account**.
-3. Enter a name, such as `ceylon-translate-backend`.
-4. Add a description.
-5. Click **Create and Continue**.
-6. Assign the required permissions for the enabled Google Cloud APIs using the appropriate least-privilege roles.
+2. Select **Create Service Account**.
+3. Enter a name such as `ceylon-translate-backend`.
+4. Add a description such as `Backend access for Ceylon Translate APIs`.
+5. Select **Create and Continue**.
+6. Grant only the API permissions needed by the project. Use the least-privilege roles offered for Cloud Translation and Cloud Text-to-Speech in your project.
 7. Finish creating the service account.
 
-### Part 5: Download the Service Account JSON Key
+### 3.5 Create and download the JSON key
 
 1. Open the service account you created.
-2. Select the **Keys** tab.
-3. Click **Add Key → Create new key**.
+2. Open its **Keys** tab.
+3. Select **Add Key → Create new key**.
 4. Select **JSON**.
 5. Click **Create**.
-6. Google will download a JSON credentials file.
+6. Google downloads a JSON key file.
 
-**Important:** Keep this file private. Never upload it to GitHub or share it publicly.
+The JSON file contains a private key. Treat it like a password. Do not upload it to GitHub, send it in screenshots, or put it inside the React frontend.
 
-### Part 6: Configure Google Cloud Credentials
+### 3.6 Add the service-account credentials to the backend environment
 
-1. Open the downloaded JSON file using a text editor.
-2. Copy its complete JSON content.
-3. Open your project's `backend/.env` file.
-4. Find the `CREDENTIALS` line.
-5. Replace the example credentials with your downloaded JSON values.
-6. Store the JSON as a single line in the `.env` file.
-7. Preserve the escaped `\n` characters inside the private key.
+This project currently uses:
 
-Example format:
+```javascript
+const CREDENTIALS = JSON.parse(process.env.CREDENTIALS);
+```
+
+Therefore, `CREDENTIALS` must contain valid JSON text.
+
+Open the downloaded JSON key file in a text editor. It contains fields similar to:
+
+```json
+{
+  "type": "service_account",
+  "project_id": "your-google-cloud-project-id",
+  "private_key_id": "your-private-key-id",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nYOUR_PRIVATE_KEY_CONTENT\n-----END PRIVATE KEY-----\n",
+  "client_email": "your-service-account@your-project.iam.gserviceaccount.com",
+  "client_id": "your-client-id",
+  "token_uri": "https://oauth2.googleapis.com/token"
+}
+```
+
+The example above is only a format illustration. **Do not use these example values.** Use the complete JSON content downloaded from your own Google Cloud project.
+
+For this project's `.env` file, put the JSON on one line. Preserve the `\n` characters inside the private key value. For example:
 
 ```dotenv
 CREDENTIALS={"type":"service_account","project_id":"YOUR_PROJECT_ID","private_key_id":"YOUR_KEY_ID","private_key":"-----BEGIN PRIVATE KEY-----\nYOUR_PRIVATE_KEY\n-----END PRIVATE KEY-----\n","client_email":"YOUR_SERVICE_ACCOUNT_EMAIL","client_id":"YOUR_CLIENT_ID","token_uri":"https://oauth2.googleapis.com/token"}
 ```
 
-Replace all example values with the values from your own JSON file.
+Replace the example values with your own downloaded JSON fields. Keep the JSON valid: use double quotes and do not add comments inside it.
 
-Official documentation:
-
-- https://cloud.google.com/translate/docs/setup
-- https://cloud.google.com/text-to-speech/docs
+**Alternative:** For a production deployment, prefer a supported workload identity or attached service account instead of storing a long-lived service-account key. The current application code specifically expects the `CREDENTIALS` JSON environment variable, so changing to Application Default Credentials requires a code change.
 
 ---
 
-## 4. Configure Gmail for Verification Emails
+## 4. Configure Gmail for verification emails
 
-The application uses Gmail SMTP through Nodemailer to send password-reset verification codes.
+The backend uses Nodemailer and Gmail SMTP to send password-reset verification codes.
 
-### Steps
-
-1. Open your Google Account.
-2. Enable **2-Step Verification**.
-3. Open https://myaccount.google.com/security
-4. Find **App passwords**.
+1. Use a Gmail account that you control.
+2. Enable **2-Step Verification** for that Google account.
+3. Open the Google Account security settings: <https://myaccount.google.com/security>.
+4. Find **App passwords**. Google may require you to search for it in your account settings.
 5. Create an app password for this application.
 6. Copy the generated app password.
-7. Open `backend/.env` in VS Code.
-8. Find the following lines:
+7. Use your Gmail address as `MAIL_USER`.
+8. Use the app password as `MAIL_PASS`.
 
-```dotenv
-MAIL_USER=YOUR_GMAIL_ADDRESS
-MAIL_PASS=YOUR_GMAIL_APP_PASSWORD
-```
+Do not use your normal Gmail password. Do not commit the app password to GitHub.
 
-9. Replace them with your Gmail address and generated app password.
-
-Example:
-
-```dotenv
-MAIL_USER=your-email@gmail.com
-MAIL_PASS=your-gmail-app-password
-```
-
-**Important:** Do not use your normal Gmail password. Use the generated App Password.
-
-If the App Password option is unavailable, check your Google Account's eligibility and security settings.
+If App Passwords is unavailable, check Google's account eligibility and security requirements. Some managed or protected accounts do not allow app passwords.
 
 ---
 
-## 5. Configure the Backend Environment File
+## 5. Configure the backend environment file
 
-After completing the MongoDB, Google Cloud, and Gmail configurations, check your `backend/.env` file.
+The backend includes a template:
 
-Your configuration should follow this structure:
+```text
+backend/.env.example
+```
+
+Create your own environment file:
+
+1. Open the project folder.
+2. Open the `backend` folder.
+3. Copy `.env.example`.
+4. Rename the copy to `.env` (make sure it is not named `.env.txt`).
+5. Open `backend/.env` in VS Code.
+6. Replace the placeholder values with your own configuration.
+
+### Example `backend/.env`
 
 ```dotenv
 PORT=3017
-
 FRONTEND_ORIGIN=http://localhost:3000,http://localhost:3001
 
+# Option A: local MongoDB
 MONGO_URL=mongodb://127.0.0.1:27017/ceylontranslate
+
+# Option B: MongoDB Atlas
+# MONGO_URL=mongodb+srv://DB_USERNAME:DB_PASSWORD@YOUR_CLUSTER/ceylontranslate?retryWrites=true&w=majority
 
 JWT_SECRET=REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS_LONG
 
+# Paste your complete Google service-account JSON on one line.
 CREDENTIALS={"type":"service_account","project_id":"YOUR_PROJECT_ID","private_key_id":"YOUR_KEY_ID","private_key":"-----BEGIN PRIVATE KEY-----\nYOUR_PRIVATE_KEY\n-----END PRIVATE KEY-----\n","client_email":"YOUR_SERVICE_ACCOUNT_EMAIL","client_id":"YOUR_CLIENT_ID","token_uri":"https://oauth2.googleapis.com/token"}
 
-MAIL_USER=your-email@gmail.com
-
-MAIL_PASS=your-gmail-app-password
+MAIL_USER=your-gmail-address@gmail.com
+MAIL_PASS=your-16-character-gmail-app-password
 ```
 
-Replace all example values with your actual credentials.
+> Optional and unused: the code reads `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REDIRECT_URL` in `backend/config.js`, but no feature uses them. You do not need to set them.
 
-### Generate a JWT Secret
+### What each setting means
 
-The backend requires a JWT secret containing at least 32 characters.
+| Setting | What you must enter |
+|---|---|
+| `PORT` | Backend port. Keep `3017` for the current frontend configuration. |
+| `FRONTEND_ORIGIN` | Comma-separated frontend origins allowed to call the backend. |
+| `MONGO_URL` | Your local MongoDB URI or Atlas connection string. |
+| `JWT_SECRET` | A long, random, private string used to sign login tokens. |
+| `CREDENTIALS` | Complete Google service-account JSON, stored as one-line JSON text. |
+| `MAIL_USER` | Gmail address used to send verification emails. |
+| `MAIL_PASS` | Gmail App Password, not your normal Gmail password. |
 
-1. Open PowerShell.
-2. Execute:
+Generate a random JWT secret in PowerShell (the backend refuses to start if the secret is missing or shorter than 32 characters):
 
 ```powershell
 node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 ```
 
-3. Copy the generated output.
-4. Paste it into `JWT_SECRET` in `backend/.env`.
-5. Save the file.
+Copy the output into `JWT_SECRET`.
 
-**Security:** Never upload your `.env` file or private credentials to GitHub.
+### Important frontend/backend URL setting
+
+The frontend source currently sends requests to the backend at:
+
+```text
+http://localhost:3017
+```
+
+If you change the backend port, search the frontend source for `localhost:3017` and update those API URLs to match. For local development, leave the backend port as `3017`.
 
 ---
 
-## 6. Install Project Dependencies
+## 6. Install project dependencies
 
-Before starting the application, install the dependencies for both the backend and frontend.
+### 6.1 Download or clone the repository
 
-### Part 1: Open the Project in VS Code
+If you are using Git:
 
-1. Open Visual Studio Code.
-2. Select **File → Open Folder**.
-3. Select the main `ceylon-translate` folder.
-4. Select **Terminal → New Terminal**.
+```powershell
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-### Part 2: Install Backend Dependencies
+Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
 
-In the terminal, execute:
+Or, if you downloaded the ZIP from GitHub:
+
+1. Open your Downloads folder.
+2. Right-click the ZIP file.
+3. Select **Extract All**.
+4. Open the extracted `ceylon-translate` folder.
+
+### 6.2 Open the project in Visual Studio Code
+
+1. Install VS Code from <https://code.visualstudio.com/>.
+2. Open VS Code.
+3. Select **File → Open Folder**.
+4. Select the main `ceylon-translate` project folder (the folder containing `backend` and `frontend`).
+5. Select **Open**.
+
+The folder structure should look like:
+
+```text
+ceylon-translate/
+│
+├── backend/
+│   ├── controllers/
+│   ├── db/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── .env.example
+│   ├── index.js
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   └── package.json
+│
+└── README.md
+```
+
+### 6.3 Allow npm to run in PowerShell (Windows only, once)
+
+If `npm` shows **"running scripts is disabled on this system"**, run this once in the VS Code terminal and answer `Y` if asked:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+It changes the setting for your Windows user only. If you cannot change it (for example on a work or school PC), type `npm.cmd` instead of `npm` (for example `npm.cmd install`).
+
+### 6.4 Install backend packages
+
+1. In VS Code, select **Terminal → New Terminal**.
+2. Run:
 
 ```powershell
 cd backend
 npm install
 ```
 
-Wait until npm finishes installing all backend packages.
+Wait until npm finishes installing the packages.
 
-### Part 3: Install Frontend Dependencies
+### 6.5 Install frontend packages
 
-Open a second terminal in VS Code.
-
-Execute:
+Open a **second terminal** in VS Code. Run:
 
 ```powershell
 cd frontend
 npm install
 ```
 
-Wait until npm finishes installing all frontend packages.
+Wait until npm finishes installing the packages.
 
-**Note:** You only need to run `npm install` again when dependencies change or when you remove the `node_modules` folders.
+You only need to run `npm install` again if dependencies change, or if you delete the `node_modules` folder.
 
 ---
 
-## 7. Run the Application
+## 7. Run the application
 
-Make sure MongoDB is running and your `backend/.env` file contains the correct configuration.
+You need MongoDB, the backend, and the frontend running.
 
-You need to run the backend and frontend in two separate terminals.
+### Step 1 — Start MongoDB
 
-### Part 1: Start the Backend
+For a local installation, open PowerShell:
 
-1. Open a new terminal in VS Code.
-2. Execute:
+```powershell
+net start MongoDB
+```
+
+If you use MongoDB Atlas, there is no local MongoDB service to start. Make sure your Atlas cluster is available and your IP address is allowed.
+
+### Step 2 — Start the backend
+
+In VS Code, open a terminal:
 
 ```powershell
 cd backend
 npm start
 ```
 
-3. Wait for the backend to connect to MongoDB.
-
-You should see a message similar to:
+The backend uses `nodemon` and should display a message similar to:
 
 ```text
-MongoDB connected
-Ceylon Translate backend listening on port 3017
+Db Connected
+listening to port 3017
 ```
 
-4. Keep this terminal open.
+Keep this terminal open.
 
-### Part 2: Start the Frontend
+If you see a MongoDB connection error, check `MONGO_URL` and whether the database is running. If you see a Google credentials error, check the `CREDENTIALS` JSON in `backend/.env`.
 
-1. Open another terminal in VS Code.
-2. Execute:
+### Step 3 — Start the frontend
+
+Open a **new terminal** in VS Code. Do not stop the backend terminal.
 
 ```powershell
 cd frontend
 npm start
 ```
 
-3. Wait until React starts the application.
-4. Open your browser and visit:
+React should open the application in your browser. If it does not, open:
 
-http://localhost:3000
+<http://localhost:3000>
 
-### Part 3: Test the Application
+Keep both the backend and frontend terminals open while using the application.
 
-1. Open the application.
-2. Select **Register**.
-3. Create a new user account.
-4. Log in using your account.
-5. Test English–Sinhala text translation.
-6. Test image-to-text translation.
-7. Test PDF translation.
-8. Test Text-to-Speech.
-9. Check Translator History.
-10. Test password reset after configuring Gmail.
+### Step 4 — Create an account and test
 
-Google Cloud features require valid credentials, enabled APIs, and appropriate billing configuration.
+1. Open the application at <http://localhost:3000>.
+2. Select **Register** (top right, or **Create an account** on the login page).
+3. Fill in the form. The password needs at least 8 characters with an upper-case letter, a lower-case letter, a number and a symbol.
+4. Log in with that account.
+5. Test text translation.
+6. Test image and PDF translation.
+7. Test Text to Speech.
+8. Check Translator History.
+9. Test password reset only after Gmail has been configured (see section 4). Without `MAIL_USER` and `MAIL_PASS` the backend answers that password-reset email is not configured.
 
-### Part 4: Create the First Administrator
+Translation, image, PDF and speech features only work with valid Google Cloud credentials and active billing (section 3).
 
-There is no default administrator account.
+### Step 5 — Create the first administrator
 
-1. Register a normal account through the application.
-2. Open MongoDB Compass.
-3. Connect to your local MongoDB server.
-4. Open the `ceylontranslate` database.
-5. Open the `users` collection.
-6. Find your registered account.
-7. Edit the `role` field from `user` to `admin`.
-8. Save the document.
-9. Log out and log in again.
+There is **no default admin account**, and public registration only creates normal `user` accounts. Make the first admin yourself:
 
-You can now access the administrator functions.
+1. Register a normal account in the application (Step 4).
+2. Open **MongoDB Compass** and connect to `mongodb://127.0.0.1:27017` (or your Atlas connection string).
+3. Open the `ceylontranslate` database, then the `users` collection. Click **Refresh** if you do not see it.
+4. Find your account and click the **pencil (edit)** icon.
+5. Change `role` from `user` to `admin` and click **Update**.
+6. In the application, **log out and log in again**.
 
-Keep a separate normal user account for translation features.
+Using `mongosh` instead:
 
-### Stop the Application
+```javascript
+use ceylontranslate
+db.users.updateOne({ email: "your-email@example.com" }, { $set: { role: "admin" } })
+```
 
-To stop the backend and frontend:
+Administrators can then:
+- open the **Users** page to search, edit and delete users and download the user list;
+- add more administrators from the **Add admin** page (administrator-only);
+- not see the translation pages with that account, so keep a second normal account for translating.
 
-1. Select the backend terminal.
-2. Press `Ctrl + C`.
-3. Select the frontend terminal.
-4. Press `Ctrl + C`.
+Further admin accounts must be created by a logged-in admin. They cannot be created by public registration.
 
-### Start the Application Again
+Do not use a real password that you use on other websites for a development test account.
 
-Whenever you want to run the project again:
+### Stop the application
 
-**Terminal 1 – Backend**
+In each terminal, press:
+
+```text
+Ctrl + C
+```
+
+This stops the process running in that terminal. Stop the frontend and backend separately.
+
+### Start it again later
+
+Open VS Code and the project folder. Then use two terminals:
+
+**Terminal 1 — Backend**
 
 ```powershell
 cd backend
 npm start
 ```
 
-**Terminal 2 – Frontend**
+**Terminal 2 — Frontend**
 
 ```powershell
 cd frontend
 npm start
 ```
 
-Keep both terminals open while using the application.
-
 ---
 
-## 8. Create and Check the MongoDB Database
+## 8. Create and check the MongoDB database
 
-Ceylon Translate uses MongoDB, so you do not need to create SQL tables or execute SQL queries.
+You do **not** need to create SQL tables or run a SQL script. This application uses MongoDB.
 
-The application uses Mongoose to manage database operations.
-
-### Part 1: Understand Automatic Database Creation
-
-The MongoDB connection is configured in:
-
-```text
-backend/db/db.js
-```
-
-The application connects using:
+The backend connects through:
 
 ```javascript
 mongoose.connect(process.env.MONGO_URL)
 ```
 
-The database name is:
+The local connection string in the example points to a database named:
 
 ```text
 ceylontranslate
 ```
 
-MongoDB automatically creates the database and collections when the application first saves data.
+MongoDB creates the database and collections when the application first writes documents. The project defines its data structures using Mongoose models in:
 
-### Part 2: Check the Database Using MongoDB Compass
+```text
+backend/models/
+```
 
-1. Open MongoDB Compass.
-2. Connect using:
+Relevant model files include:
+
+- `userModel.js` — user account data.
+- `translaterHistoryModel.js` — translation history.
+
+### View the database using MongoDB Compass
+
+1. Install MongoDB Compass: <https://www.mongodb.com/products/tools/compass>.
+2. Open Compass.
+3. For a local database, connect using:
 
 ```text
 mongodb://127.0.0.1:27017
 ```
 
-3. Click **Connect**.
-4. Find the `ceylontranslate` database.
-5. Open it.
-6. Check the available collections.
+4. Select **Connect**.
+5. Register a test account or create a translation in the application.
+6. Refresh the database list.
+7. Look for `ceylontranslate` and its collections.
 
-To create some initial data, register an account or perform a translation using the application.
+If the database does not appear immediately, check that the backend successfully connected and that an operation has written data.
 
-Click **Refresh** in Compass if the database does not appear immediately.
+### View the database using mongosh
 
-### Part 3: Check Using MongoDB Shell (Optional)
-
-Open PowerShell and execute:
+Connect:
 
 ```powershell
 mongosh "mongodb://127.0.0.1:27017"
@@ -582,159 +633,249 @@ Select the application database:
 use ceylontranslate
 ```
 
-Display the available collections:
+List collections:
 
 ```javascript
 show collections
 ```
 
-Count registered users:
+Count documents in a collection:
 
 ```javascript
 db.users.countDocuments()
 ```
 
-The exact collection names can be checked using `show collections`.
+The exact collection name may be pluralised by Mongoose. Run `show collections` first and use the collection name shown by your database.
 
 ---
 
-## 9. Google Cloud Costs and Budget Control
+## 9. Google Cloud costs and budget control
 
-Google Cloud services use usage-based billing.
+Google Cloud services are usage-based. The actual amount depends on the number of characters processed, the selected model/voice, document processing, region, and current Google pricing.
 
-The costs depend on the amount of text translated, the selected voice, and the number of requests.
+The following are reference prices from Google's published pricing pages. They are in **US dollars (USD)**, not Sri Lankan rupees (LKR). Prices and free allowances can change, so check the official pages before using the application with real users.
 
-Before using the application with real users, check the official pricing pages:
+### 9.1 Cloud Translation
 
-- Translation: https://cloud.google.com/translate/pricing
-- Text-to-Speech: https://cloud.google.com/text-to-speech/pricing
+The current Cloud Translation pricing page lists a monthly free allowance of **500,000 characters** for standard NMT text translation, applied as a monthly credit. Usage above that level is listed at approximately:
 
-### Set a Google Cloud Budget
+- **US$20 per 1 million characters** for standard NMT text translation.
+- **This project does not call Google's document-translation endpoint for PDFs.** Its PDF controller extracts text with `pdf-parse` and sends that extracted text to the regular Translation API. Therefore, PDF translation in this code is generally metered by the extracted text characters, not by Google's per-page document-translation rate. Image translation also uses OCR followed by text translation.
+
+Example for standard NMT text translation, assuming one target language:
+
+| Monthly input characters | Indicative charge |
+|---:|---:|
+| 100,000 | Within the listed monthly free allowance |
+| 500,000 | Within the listed monthly free allowance |
+| 1,000,000 | About US$10 after the 500,000-character allowance |
+| 2,000,000 | About US$30 after the 500,000-character allowance |
+
+These are simplified examples and do not include other Google Cloud services, taxes, or different translation models. Whitespace and other submitted characters can count toward usage.
+
+Official pricing: <https://cloud.google.com/translate/pricing>
+
+### 9.2 Cloud Text-to-Speech
+
+Text-to-Speech is billed by the number of characters sent for speech synthesis. Google's pricing currently lists free monthly allowances and different rates depending on the voice family. Examples shown on the pricing page include:
+
+| Voice family | Monthly free allowance | Published rate after free allowance |
+|---|---:|---:|
+| Standard | 4 million characters | About US$4 per 1 million characters |
+| WaveNet | 1 million characters | Check current pricing |
+| Neural2 | 1 million characters | About US$16 per 1 million characters |
+
+The current project requests an `en-US` neutral voice without specifying a voice name. Confirm the actual voice family and applicable price in the Google Cloud pricing page and usage reports.
+
+Official pricing: <https://cloud.google.com/text-to-speech/pricing>
+
+### 9.3 Other possible expenses
+
+- Google Cloud billing account and any other enabled services.
+- MongoDB Atlas if you select a paid cluster or exceed the free tier.
+- Internet/data usage.
+- Hosting, domain names, and server costs if you deploy the application publicly.
+- Email provider limits or costs if you move away from Gmail.
+
+Local MongoDB Community Server is free to use. Atlas free/shared availability, limits, and eligibility depend on the current offering.
+
+### 9.4 Set a Google Cloud budget
+
+A budget is a monitoring and alerting tool; it is **not automatically a hard spending limit**.
 
 1. Open Google Cloud Console.
 2. Select **Billing**.
-3. Open **Budgets & alerts**.
-4. Click **Create Budget**.
-5. Select your billing account and project.
-6. Set a monthly budget.
-7. Configure alerts at 50%, 80%, and 100%.
+3. Select **Budgets & alerts**.
+4. Select **Create Budget**.
+5. Select the billing account or project.
+6. Set a small monthly test budget that you can afford.
+7. Add alert thresholds such as 50%, 80%, and 100%.
 8. Save the budget.
-9. Check your billing reports regularly.
+9. Check **Billing → Reports** regularly to see actual usage.
 
-**Important:** A budget alert does not automatically stop API usage or prevent charges.
+Also review API quotas and set appropriate usage limits where available. Do not assume a budget alert will stop API requests.
 
 ---
 
 ## 10. Troubleshooting
 
-### Node.js or npm Is Not Recognised
+### `node` or `npm` is not recognised
 
-- Check whether Node.js is installed.
-- Confirm that Add to PATH was enabled.
-- Restart VS Code or PowerShell.
-- Check using `node --version` and `npm --version`.
+- Reinstall Node.js 22 LTS.
+- Ensure the installer adds Node.js to `PATH`.
+- Close and reopen VS Code.
+- Run `node --version` and `npm --version` again.
 
-### MongoDB Connection Error
-
-- Check whether the MongoDB service is running.
-- Confirm the `MONGO_URL` value in `backend/.env`.
-- Check that MongoDB Compass can connect to the local server.
-- Restart the MongoDB service if necessary.
-
-### npm install Fails
+### `npm install` fails
 
 - Check your internet connection.
-- Make sure you are inside the correct folder.
-- Check your Node.js version.
-- Read the error message in the terminal.
+- Confirm that you are in the correct folder (`backend` or `frontend`).
+- Check the Node.js version.
+- Read the first meaningful error in the terminal rather than only the last line.
 
-### Google Cloud Credentials Error
+### Backend cannot connect to MongoDB
 
-- Check the `CREDENTIALS` JSON in `backend/.env`.
-- Ensure the JSON is valid and stored on one line.
-- Check that both required APIs are enabled.
-- Confirm that billing is configured.
+- Confirm the MongoDB service is running if using local MongoDB.
+- Check that `MONGO_URL` is correct.
+- For Atlas, check the database username/password and Network Access IP allowlist.
+- URL-encode special characters in the Atlas password.
 
-### Translation or Text-to-Speech Does Not Work
+### `CREDENTIALS` JSON parse error
 
-- Check that the backend is running.
-- Check the backend terminal for errors.
-- Verify your Google Cloud credentials.
-- Confirm API availability, billing, and quotas.
+- Make sure `backend/.env` contains a single-line valid JSON value for `CREDENTIALS`.
+- Use the downloaded service-account JSON values.
+- Keep the private key's escaped `\n` sequences.
+- Do not put extra quotation marks around the entire JSON object.
+- Do not add comments inside the JSON value.
 
-### Verification Email Is Not Received
+### Google API permission or disabled API error
 
-- Check `MAIL_USER` and `MAIL_PASS`.
-- Make sure you are using a Gmail App Password.
-- Check the Spam/Junk folder.
-- Check the backend terminal for email errors.
+- Confirm the correct Google Cloud project is selected.
+- Confirm Cloud Translation API and Cloud Text-to-Speech API are enabled.
+- Confirm billing is linked.
+- Confirm the service account belongs to that project and has the necessary access.
+- Check the Google Cloud API dashboard for errors and quota restrictions.
 
-### Frontend Cannot Connect to Backend
+### Translation or Text-to-Speech does not work
 
-- Check whether the backend is running on port `3017`.
-- Confirm the frontend API URLs point to `http://localhost:3017`.
+- Confirm the backend is running.
+- Check the backend terminal for Google API errors.
+- Confirm the `CREDENTIALS` JSON is correct.
+- Confirm that the required API is enabled and billing is active.
+- Check the API quota and billing status.
+
+### Verification email is not received
+
+- Confirm `MAIL_USER` is your Gmail address.
+- Confirm `MAIL_PASS` is a Gmail App Password.
+- Confirm 2-Step Verification and App Password eligibility.
+- Check Spam/Junk.
+- Check the backend terminal for Nodemailer errors.
+
+### Frontend cannot reach backend
+
+- Confirm backend is listening on port `3017`.
+- Confirm frontend API requests point to `http://localhost:3017`.
 - Check browser Developer Tools → Console and Network.
+- Check the backend terminal for errors.
 
-### Backend Exits Because of JWT_SECRET
+### `npm` says "running scripts is disabled on this system"
 
-- Open `backend/.env`.
-- Check that `JWT_SECRET` is configured.
-- Make sure it contains at least 32 characters.
+Run `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` once (see section 6.3), or use `npm.cmd` instead of `npm`.
 
-### Backend Compatibility with Node.js 26
+### Backend crashes with `Cannot read properties of undefined (reading 'prototype')`
 
-The backend includes a compatibility workaround for `SlowBuffer`, which is relevant to newer Node.js versions.
+This comes from a very new Node.js version (for example Node 26) that removed `SlowBuffer`. The backend has a small fix at the top of `backend/index.js`, but the tested version is **Node.js 22 LTS**. If you still see the error, install Node.js 22 LTS.
 
-If you encounter dependency-related errors, check the package compatibility and consider testing with Node.js 22 LTS or Node.js 24 LTS as alternatives.
+### Backend exits with a `JWT_SECRET` message
+
+`JWT_SECRET` in `backend/.env` is missing or shorter than 32 characters. Generate one with the command in section 5.
+
+### Login says "No account found" or "Wrong password"
+
+The email is not registered, or the password is wrong. Passwords are case-sensitive. Use **Forgot password** only after Gmail is configured.
+
+### I cannot see Admin pages
+
+Your account's `role` must be `admin` in MongoDB, and you must log out and log in again. See "Step 5 — Create the first administrator".
+
+### Port 3000 is already in use
+
+React may ask whether to use another port. Choose the alternative only if you understand that the application will then open at a different address.
 
 ---
 
 ## 11. Publish to GitHub
 
-1. Create a GitHub repository.
-2. Clone the repository or open your local project using GitHub Desktop.
-3. Check the `.gitignore` file.
-4. Ensure that `backend/.env` is excluded.
-5. Commit your project files.
-6. Push the changes to GitHub.
+1. Install Git: <https://git-scm.com/downloads>.
+2. On GitHub, create a **new, empty** repository. Do not reuse an older repository whose history ever contained keys or passwords.
+3. In the VS Code terminal, inside the `ceylon-translate` folder, run:
 
-The project includes a `.gitignore` file to exclude sensitive files and unnecessary dependencies.
+```powershell
+git init
+git add .
+git status
+```
 
-**Never upload:**
+4. Read the `git status` list. **`backend/.env` must not appear.** If it does, stop and check `.gitignore`.
+5. Then run:
 
-- `backend/.env`
-- Google Cloud service-account JSON keys
-- Gmail App Passwords
-- Private keys
-- Database passwords
+```powershell
+git commit -m "Ceylon Translate"
+git branch -M main
+git remote add origin https://github.com/YOUR_NAME/YOUR_REPO.git
+git push -u origin main
+```
 
-If a secret is accidentally uploaded, revoke or rotate it immediately.
+Do not use the GitHub website's "upload files" button with a folder that contains your real `.env`, because it ignores `.gitignore`. If a secret was ever pushed, revoke it (delete the Google key, change the MongoDB and Gmail passwords) even after you remove it from the repository.
+
+## Security notes
+
+- **Never commit `backend/.env`.**
+- Never commit a Google service-account JSON key.
+- Never commit Gmail App Passwords, JWT secrets, or MongoDB credentials.
+- Keep all Google Cloud credentials in the backend, never in React frontend source code.
+- Use a strong, unique MongoDB password and JWT secret.
+- Restrict Atlas Network Access; do not leave `0.0.0.0/0` open for a production database.
+- Use a least-privilege service account.
+- Rotate credentials immediately if they are accidentally exposed.
+- Before deploying publicly, review authentication, password-reset verification, API rate limiting, file-upload validation, CORS, and secret management.
+
+Check that `.gitignore` excludes at least:
+
+```gitignore
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+output.mp3
+```
+
+If `.env` or a private key was committed in the past, deleting it in a later commit does not remove it from Git history. Revoke/rotate the exposed credential.
+
+## Official documentation
+
+- Node.js downloads: <https://nodejs.org/en/download>
+- MongoDB Community Server on Windows: <https://www.mongodb.com/docs/manual/administration/install-community-windows/>
+- MongoDB Atlas: <https://www.mongodb.com/docs/atlas/>
+- Google Cloud Translation setup: <https://cloud.google.com/translate/docs/setup>
+- Google Cloud Translation pricing: <https://cloud.google.com/translate/pricing>
+- Google Cloud Text-to-Speech docs: <https://cloud.google.com/text-to-speech/docs>
+- Google Cloud Text-to-Speech pricing: <https://cloud.google.com/text-to-speech/pricing>
+- Google Cloud budgets: <https://cloud.google.com/billing/docs/how-to/budgets>
 
 ---
 
-## Security Notes
+**Ceylon Translate** — translate with confidence.
 
-- Passwords are hashed using bcryptjs.
-- Authentication uses JWT tokens.
-- Public registration creates standard user accounts.
-- Administrator registration requires an authenticated administrator.
-- Protected API operations use authentication middleware.
-- Translation history is scoped to the authenticated user.
-- Password-reset codes are hashed, expire, and are single-use.
-- File uploads have size restrictions.
-- API endpoints have basic rate limiting.
+## Security behaviour in this version
 
-These security measures provide a baseline but do not replace a full production security audit.
-
-## Official Documentation
-
-- Node.js: https://nodejs.org/en/download
-- MongoDB Community Server: https://www.mongodb.com/try/download/community
-- MongoDB Compass: https://www.mongodb.com/products/tools/compass
-- MongoDB Documentation: https://www.mongodb.com/docs/
-- Google Cloud Translation: https://cloud.google.com/translate/docs
-- Google Cloud Text-to-Speech: https://cloud.google.com/text-to-speech/docs
-
----
-
-**Ceylon Translate** — Breaking Language Barriers with Technology. 🇱🇰
+- Public registration always creates a standard `user` account; a client cannot choose the `admin` role. Administrator account creation is available only through the authenticated administrator-only `/auth/adminRegister` endpoint.
+- Login tokens are signed with HS256 and expire after two hours. Protected API calls must send `Authorization: Bearer <token>`.
+- Profile and account-management operations use the authenticated account ID. Administrators can manage other users; ordinary users cannot choose another user's ID.
+- Translation history is always scoped to the authenticated user; the client-supplied `userid` query/body value is not trusted.
+- Password-reset codes are generated and validated by the backend, stored as hashes, expire after 10 minutes, and are single-use.
+- PDF uploads are limited to 10 MB and extracted text to 20,000 characters; image uploads are limited to 5 MB.
+- Login, registration and password-reset endpoints have basic in-process rate limits. For a multi-instance production deployment, replace the in-memory limiter with a shared store such as Redis.
+- These changes improve the security baseline but do not replace a full production security audit, HTTPS deployment, monitoring, backups, and secure secret management.
