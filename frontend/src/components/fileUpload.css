@@ -1,0 +1,176 @@
+ 
+  /* Styling for the file input section */
+  .getpdf {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .file-input {
+    margin-right: 10px;
+  }
+  
+  
+  /* Styling for the upload button */
+  .handle-upload-upload-button {
+    background-color: rgb(14,171,225);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 20px;
+  }
+  
+  /* Styling for the translated text */
+  .displayTransaltedText p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    display: flex;
+    height: 7rem;
+    border: 2px solid #ccc;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  
+  /* Styling for the download button */
+  .download-Pdf-button {
+    background-color: rgb(14,171,225);
+    color: #fff;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  
+  /* Optional: Hover effect for buttons */
+  .handle-upload-upload-button:hover,
+  .download-Pdf-button:hover {
+    background-color: #0056b3;
+  }
+
+
+.handle-upload{
+    margin: 10px;
+    padding-left: 10rem;
+}
+
+.file-input .file-input-choose-file{
+    
+}
+/* Styling for the container */
+.pdf-Translate {
+    text-align: center;
+    padding: 20px;
+    background-color: #f0f0f0;
+  }
+  
+  /* Styling for the heading */
+  .pdf-Translate h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  
+  /* Styling for the file input section */
+  .getpdf {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .file-input {
+    margin-right: 10px;
+  }
+  
+  
+  /* Styling for the upload button */
+  .handle-upload-upload-button {
+    background-color: rgb(14,171,225);
+    color: #fff;
+    border: none;
+    padding: 7px 20px;
+    cursor: pointer;
+    border-radius: 9px;
+    height: 40px;
+    margin-left: 28%;
+    margin-top: 27%;
+}
+  
+  /* Styling for the translated text */
+ 
+
+  .displayTransaltedText p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    display: flex;
+    min-height: 7rem;
+    border: 2px solid #ccc;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border-radius: 0px;
+    margin-bottom: 1rem;
+    width: 47%;
+    margin-left: 52%;
+    height: 400px !important;
+    margin-top: -31%;
+}
+
+.displayTransaltedText1 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  display: flex;
+  min-height: 7rem;
+  border: 2px solid #ccc;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  border-radius: 0px;
+  width: 47%;
+  margin-left: 1%;
+  height: 400px !important;
+}
+  
+  /* Styling for the download button */
+  .download-Pdf-button {
+    background-color: rgb(14,171,225);
+    color: #fff;
+    border-radius: 7px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-left: 46%;
+}
+  
+  /* Optional: Hover effect for buttons */
+  .handle-upload-upload-button:hover,
+  .download-Pdf-button:hover {
+    background-color: #0056b3;
+  }
+
+
+  /* ======================================================= */
+  /* Styling for the file input element */
+.file-input-choose-file {
+    display: none;
+  }
+  
+  /* Custom styling for the file input container */
+  .file-input-label {
+    display: inline-block;
+    background-color: #04195d;
+    color: #fff;
+    padding: 10px 20px;
+    margin-right: 4rem;
+    cursor: pointer;
+    border:#04195d ;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+  }
+  
+  /* Style for the file input label text */
+  .file-input-label-text {
+    font-size: 16px;
+    margin-right: 10px;
+  }
+  
+  /* Styling for the file input container on hover */
+  .file-input-label:hover {
+    background-color: #0056b3;
+  }

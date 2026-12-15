@@ -1,0 +1,12 @@
+node_modules/
+build/
+.env
+serviceaccount.json
+*key*.json
+output.mp3
+.env.*
+!.env.example
+*.pem
+*.p12
+credentials.json
+service-account*.json
