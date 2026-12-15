@@ -1,4 +1,4 @@
-#අ -> A Ceylon Translate
+# අ -> A Ceylon Translate
 
 A web-based English–Sinhala translation application built with React, Node.js, Express, and MongoDB. The backend integrates Google Cloud Translation and Google Cloud Text-to-Speech.
 
