@@ -2,7 +2,7 @@
 
 A web-based English–Sinhala translation application built with React, Node.js, Express, and MongoDB. The backend integrates Google Cloud Translation and Google Cloud Text-to-Speech.
 
-> **Important:** This repository contains application source code. You must create your own MongoDB database, Google Cloud project/service-account credentials, and Gmail app password. Never commit secrets or credential files.
+> **Important:** This repository contains application source code. You must create your own MongoDB database, Google Cloud project/service-account credentials, and Gmail app password. Never commit secrets or credential files(.env, Google Cloud Keys).
 
 ## Contents
 
